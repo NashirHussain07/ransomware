@@ -1,0 +1,6 @@
+server_url: http://127.0.0.1:8000
+agent_id: endpoint-001
+poll_seconds: 10
+sysmon_xml_path: ""
+decoy_watch_dir: agent/decoy_files
+decoy_count: 12

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>R-GUARD Control Center</title>
+    <link rel="stylesheet" href="/dashboard/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <header class="hero">
+      <h1>R-GUARD</h1>
+      <p>Ransomware Detection and Containment Control Center</p>
+      <div class="hero-meta">
+        <span id="healthBadge" class="badge">Checking server...</span>
+        <button id="refreshButton">Refresh Alerts</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card metrics">
+        <h2>Live Metrics</h2>
+        <div class="metric-row">
+          <article>
+            <h3>Total Alerts</h3>
+            <p id="totalAlerts">0</p>
+          </article>
+          <article>
+            <h3>Critical</h3>
+            <p id="criticalAlerts">0</p>
+          </article>
+          <article>
+            <h3>Contained</h3>
+            <p id="containedAlerts">0</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recent Alerts</h2>
+        <div id="alertList" class="alert-list"></div>
+      </section>
+    </main>
+
+    <script src="/dashboard/app.js"></script>
+  </body>
+</html>

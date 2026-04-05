@@ -1,0 +1,181 @@
+:root {
+  --bg: #f4f7ef;
+  --ink: #11241f;
+  --card: rgba(255, 255, 255, 0.8);
+  --accent: #0c7a43;
+  --warning: #c4511a;
+  --danger: #9e1b32;
+  --border: rgba(17, 36, 31, 0.15);
+  --shadow: 0 14px 36px rgba(12, 51, 40, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  background: radial-gradient(circle at 10% 10%, #fff8d6 0%, transparent 45%),
+    radial-gradient(circle at 90% 70%, #c9f5de 0%, transparent 40%),
+    var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(6px);
+  opacity: 0.35;
+  z-index: -1;
+}
+
+.bg-shape-1 {
+  width: 420px;
+  height: 420px;
+  background: #e3b769;
+  top: -140px;
+  left: -120px;
+}
+
+.bg-shape-2 {
+  width: 320px;
+  height: 320px;
+  background: #66b88c;
+  right: -80px;
+  bottom: -70px;
+}
+
+.hero {
+  padding: 2.2rem 1.2rem 1.1rem;
+  text-align: center;
+  animation: fadeUp 500ms ease;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  letter-spacing: 0.08em;
+}
+
+.hero p {
+  margin-top: 0.4rem;
+  opacity: 0.85;
+}
+
+.hero-meta {
+  margin-top: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.badge {
+  border: 1px solid var(--border);
+  background: #ffffffc7;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-weight: 600;
+}
+
+button {
+  background: linear-gradient(120deg, #2f895b, #0d5f34);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+}
+
+.grid {
+  padding: 0 1.2rem 1.6rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  backdrop-filter: blur(7px);
+}
+
+.metrics .metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(90px, 1fr));
+  gap: 0.8rem;
+}
+
+.metrics article {
+  border-radius: 12px;
+  padding: 0.7rem;
+  background: #ffffffd0;
+}
+
+.metrics h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.metrics p {
+  margin: 0.35rem 0 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.alert {
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--warning);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.75rem;
+  animation: fadeUp 420ms ease;
+}
+
+.alert.critical {
+  border-left-color: var(--danger);
+}
+
+.alert .title {
+  font-weight: 700;
+}
+
+.alert .meta {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 860px) {
+  .grid {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+
+  .hero {
+    padding-top: 2.8rem;
+  }
+}
