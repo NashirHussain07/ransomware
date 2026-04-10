@@ -31,6 +31,13 @@ class Settings:
     behavioral_weight: float = float(os.getenv("R_GUARD_BEHAVIORAL_WEIGHT", "0.65"))
     decoy_weight: float = float(os.getenv("R_GUARD_DECOY_WEIGHT", "0.35"))
     enable_containment: bool = os.getenv("R_GUARD_ENABLE_CONTAINMENT", "true").lower() == "true"
+    api_token: str = os.getenv("R_GUARD_API_TOKEN", "")
+    require_api_token: bool = os.getenv("R_GUARD_REQUIRE_API_TOKEN", "false").lower() == "true"
+    require_dashboard_token: bool = os.getenv("R_GUARD_REQUIRE_DASHBOARD_TOKEN", "false").lower() == "true"
+    containment_allowlist: str = os.getenv(
+        "R_GUARD_CONTAINMENT_ALLOWLIST",
+        "system,svchost,services,explorer,python,python.exe,powershell,powershell.exe,pwsh,pwsh.exe,cmd,cmd.exe,code,code.exe,uvicorn",
+    )
     alerts_file: str = os.getenv("R_GUARD_ALERTS_FILE", "server/.alerts.json")
     model_dir: str = os.getenv("R_GUARD_MODEL_DIR", "models")
 

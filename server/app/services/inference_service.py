@@ -22,6 +22,11 @@ class InferenceService:
     def _heuristic_decoy_score(self, trap_count: int) -> float:
         return float(np.clip(trap_count / 5.0, 0.0, 1.0))
 
+    @staticmethod
+    def _event_risk(row: np.ndarray) -> float:
+        weights = np.array([0.24, 0.17, 0.18, 0.14, 0.15, 0.12], dtype=np.float32)
+        return float(np.clip(np.dot(np.clip(row, 0.0, 1.0), weights), 0.0, 1.0))
+
     def detect(self, req: DetectionRequest) -> DetectionResult:
         event_rows = np.array(
             [
@@ -37,6 +42,15 @@ class InferenceService:
             ],
             dtype=np.float32,
         )
+
+        suspected_processes: list[str] = []
+        if len(event_rows) > 0:
+            scores = [self._event_risk(row) for row in event_rows]
+            for ev, sc in zip(req.events, scores):
+                if sc >= 0.72:
+                    suspected_processes.append(ev.process_name)
+        # Preserve order, remove duplicates.
+        suspected_processes = list(dict.fromkeys([p for p in suspected_processes if p]))
 
         behavioral_score = 0.0
         if self.models.behavioral_model is not None and len(event_rows) > 0:
@@ -90,13 +104,21 @@ class InferenceService:
         if not reasons:
             reasons.append("No critical ransomware indicators above threshold")
 
+        severity = "normal"
+        if risk_score >= max(0.90, settings.alert_threshold + 0.12):
+            severity = "critical"
+        elif risk_score >= max(0.65, settings.alert_threshold - 0.05):
+            severity = "warning"
+
         return DetectionResult(
             agent_id=req.agent_id,
             host=req.host,
             behavioral_score=behavioral_score,
             decoy_score=decoy_score,
             risk_score=risk_score,
+            severity=severity,
             is_ransomware=risk_score >= settings.alert_threshold,
             reasons=reasons,
+            suspected_processes=suspected_processes,
             timestamp=datetime.now(timezone.utc),
         )

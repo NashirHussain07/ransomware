@@ -61,6 +61,7 @@ Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/train" -Body (@{
   behavioral_csv_path = "data/behavioral/sample_behavioral.csv"
   decoy_csv_path = "data/decoy/sample_decoy.csv"
   sequence_length = 2
+   epochs = 60
   test_size = 0.5
   random_state = 42
 } | ConvertTo-Json) -ContentType "application/json"
@@ -92,6 +93,47 @@ Restart the server after applying so the new threshold is used.
 python -m agent.agent --config agent/config.example.yaml
 
 The agent sends heartbeat and detection requests repeatedly.
+
+## Production Security Hardening
+
+To enforce authenticated server-agent traffic, configure `.env`:
+
+- `R_GUARD_REQUIRE_API_TOKEN=true`
+- `R_GUARD_API_TOKEN=<strong-random-token>`
+- `R_GUARD_REQUIRE_DASHBOARD_TOKEN=true` (optional, to protect `/alerts` API consumed by dashboard)
+
+In your agent config set the same token:
+
+- `api_token: "<strong-random-token>"`
+
+When enabled, `/agent/*` and `/train` require header `X-R-Guard-Token`.
+When dashboard token mode is enabled, `/alerts` also requires this header.
+
+Containment safety allowlist is configurable with:
+
+- `R_GUARD_CONTAINMENT_ALLOWLIST`
+
+Default allowlist protects system/admin binaries from accidental termination.
+
+## Production Run Scripts
+
+- Server: `scripts/run_server_prod.ps1`
+- Agent: `scripts/run_agent_prod.ps1`
+
+## Windows Service Deployment
+
+Run PowerShell as Administrator:
+
+`powershell -ExecutionPolicy Bypass -File scripts/install_windows_services.ps1`
+
+Then start services:
+
+- `Start-Service RGuardServer`
+- `Start-Service RGuardAgent`
+
+## Production Handoff Checklist
+
+See `docs/PRODUCTION_CHECKLIST.md` for final deployment and operational validation.
 
 ## Sysmon Integration Notes
 

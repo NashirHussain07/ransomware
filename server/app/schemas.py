@@ -37,8 +37,10 @@ class DetectionResult(BaseModel):
     behavioral_score: float
     decoy_score: float
     risk_score: float
+    severity: str = "normal"
     is_ransomware: bool
     reasons: list[str]
+    suspected_processes: list[str] = Field(default_factory=list)
     timestamp: datetime
 
 
@@ -56,5 +58,6 @@ class TrainRequest(BaseModel):
     behavioral_csv_path: str
     decoy_csv_path: str
     sequence_length: int = 20
+    epochs: int = 60
     test_size: float = 0.2
     random_state: int = 42
